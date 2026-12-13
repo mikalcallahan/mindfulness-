@@ -3,8 +3,8 @@ export const siteOrigin = 'https://www.mikal.online';
 // The same public pages drive prerendering, sitemap generation and page metadata.
 export const pages: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Mikal Callahan — Lead Software Engineer',
-    description: 'Mikal Callahan, lead software engineer at National Debt Relief. Work in software performance, architecture and multi-tenancy, plus independent projects and writing.',
+    title: 'Mikal Callahan — Eng, product, AI',
+    description: 'Mikal Callahan works across engineering, product, and AI at National Debt Relief. Independent projects and writing, too.',
   },
   '/projects': {
     title: 'Work — Mikal Callahan',
