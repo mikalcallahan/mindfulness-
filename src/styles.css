@@ -1,180 +1,150 @@
-/* You can add global styles to this file, and also import other style files */
+@import "@fontsource-variable/geist";
 
 :root {
   color-scheme: light dark;
-  --white: rgba(255, 255, 255, 0.9);
-  --black: #151515;
-  --text-color-dark-mode: var(--white);
-  --text-color-light-mode: var(--black);
-  --link-color-light-mode: var(--black);
-
-  color: var(--text-color-dark-mode);
-  background-color: var(--black);
-  letter-spacing: 0.013rem;
-  font-synthesis: none;
+  --background: #fff;
+  --surface: #f4f4f6;
+  --text: #141416;
+  --muted: #65656e;
+  --line: #e7e7eb;
+  --accent: #4159cc;
+  --highlight: #169568;
+  --monogram: url('./assets/monograms/01B-tangent-book.svg');
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  font-family: "Geist Variable", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--background);
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
-
-  code {
-    font-size: 0.8rem;
-    &.language-markup {
-      font-size: 0.8rem;
-    }
-  }
 }
 
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   :root {
-    color: var(--text-color-light-mode);
-    background-color: var(--white);
-  }
-  a {
-    color: var(--link-color-light-mode);
-  }
-  a:hover {
-    color: #747bff;
-  }
-
-  .active a {
-    color: #747bff;
-  }
-
-  button {
-    background-color: #f9f9f9;
+    --background: #0c0c0e;
+    --surface: #202024;
+    --text: #f4f4f5;
+    --muted: #aaaab4;
+    --line: #28282e;
+    --accent: #adbaff;
+    --highlight: #60d6aa;
   }
 }
 
-html {
-  font-size: 100%;
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 1rem; line-height: 1.55; letter-spacing: -0.015em; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); text-decoration: underline; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
-body {
-  font-size: 1rem;
+::selection { background: var(--accent); color: var(--background); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-weight: 560; }
+h1 {
+  font-size: clamp(2.45rem, 5.4vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.065em;
+  margin-bottom: 1.25rem;
 }
+h2 { font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.04em; }
+h3 { font-size: 1.0625rem; line-height: 1.4; letter-spacing: -0.025em; }
+p { margin-bottom: 1rem; }
+img { display: block; max-width: 100%; height: auto; }
+button, input { font: inherit; }
 
-html {
-  font-size: 16px; /* fallback */
-  font-size: 1rem;
+app-root { display: flex; flex-direction: column; min-height: 100vh; }
+.site-container { width: min(calc(100% - 2 * var(--gutter)), 66rem); margin-inline: auto; }
+.content { flex: 1; padding-block: clamp(2rem, 5vw, 4rem); }
+.content > router-outlet + * { display: block; }
+.intro { max-width: 54ch; color: var(--muted); }
+.text-link, .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  min-height: 2.5rem;
 }
-
-.link {
-  cursor: pointer;
-  color: var(--text-color-dark-mode);
+.button {
+  background: var(--text);
+  color: var(--background);
+  padding: 0.65rem 1.1rem;
+  border-radius: 2rem;
 }
-
-.link h5 {
-  font-size: 1rem;
-  margin: 0.5rem;
+.button:hover { color: var(--background); text-decoration: none; opacity: 0.84; }
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: color 160ms, background-color 160ms, opacity 160ms; }
 }
-
-.link--no-underline a {
+.folio-section {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.5fr);
+  gap: 1.75rem 2rem;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+.folio-section > h2 { margin: 0; }
+.page-intro { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.index-list { list-style: none; padding: 0; margin: 0; }
+.index-list > li + li { border-top: 1px solid var(--line); }
+.index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
   text-decoration: none;
 }
-
-
-@media (prefers-color-scheme: light) {
-  .link {
-    color: var(--link-color-light-mode);
-  }
+.index-row :is(h2, h3, p) { margin-bottom: 0; }
+a.index-row:hover { text-decoration: none; }
+.index-description { margin-top: 0.25rem; color: var(--muted); font-size: 0.95rem; }
+.index-meta { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.index-meta.current { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--text); }
+.current::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--highlight);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--highlight) 12%, transparent);
 }
-
-
-.content {
-  margin: 8% 0;
-  padding: 0 5%;
-  min-height: 70vh;
-  display: block; /* Default for mobile */
-  flex-direction: column;
+@media (max-width: 740px) {
+  .folio-section { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .index-row { grid-template-columns: 1fr; }
+}
+.site-footer {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-
-  @media (min-width: 996px) {
-    display: flex; /* Flex on wider screens */
-  }
-
-  app-about,
-  thoughts,
-  projects {
-    height: 70vh;
-  }
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
+.site-footer a { padding-block: 0.6rem; }
+.skip-link { position: absolute; top: -100px; left: var(--gutter); padding: 0.75rem 1rem; background: var(--background); z-index: 10; }
+.skip-link:focus { top: 1rem; }
 
-img {
-  width: 100%;
+.analog-markdown, .analog-markdown-route {
+  display: block;
+  max-width: 66ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
 }
-
-.analog-markdown-route h5 {
-  margin: 0.5rem;
+.analog-markdown h1, .analog-markdown-route h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.08; }
+.analog-markdown h2, .analog-markdown-route h2 { margin-block: 2rem 1rem; }
+.analog-markdown p, .analog-markdown-route p { font: 1.125rem/1.7 var(--serif); }
+.analog-markdown pre, .analog-markdown-route pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 1.25rem;
+  background: var(--surface);
 }
-
-@media (prefers-color-scheme: light) {
-  .analog-markdown-route a {
-    color: var(--link-color-light-mode);
-  }
-}
-
-/* a { */
-/*   font-weight: 500; */
-/*   color: #646cff; */
-/*   text-decoration: inherit; */
-/* } */
-/* a:hover { */
-/*   color: #535bf2; */
-/* } */
-
-/* body { */
-/*   margin: 0; */
-/*   display: flex; */
-/*   place-items: center; */
-/*   min-width: 320px; */
-/*   min-height: 100vh; */
-/* } */
-/**/
-/* h1 { */
-/*   font-size: 3.2em; */
-/*   line-height: 1.1; */
-/* } */
-/**/
-/* button { */
-/*   border-radius: 8px; */
-/*   border: 1px solid transparent; */
-/*   padding: 0.6em 1.2em; */
-/*   font-size: 1em; */
-/*   font-weight: 500; */
-/*   font-family: inherit; */
-/*   background-color: #1a1a1a; */
-/*   cursor: pointer; */
-/*   transition: border-color 0.25s; */
-/* } */
-/* button:hover { */
-/*   border-color: #646cff; */
-/* } */
-/* button:focus, */
-/* button:focus-visible { */
-/*   outline: 4px auto -webkit-focus-ring-color; */
-/* } */
-/**/
-/* .card { */
-/*   padding: 2em; */
-/* } */
-/**/
-/* @media (prefers-color-scheme: light) { */
-/*   :root { */
-/*     color: #213547; */
-/*     background-color: #ffffff; */
-/*   } */
-/*   a:hover { */
-/*     color: #747bff; */
-/*   } */
-/*   button { */
-/*     background-color: #f9f9f9; */
-/*   } */
-/* } */
-/**/
-/* .analog-markdown p { */
-/*   text-align: left; */
-/* } */
-
-/* ul { */
-/*   list-style-type: none; */
-/* } */
+code { font: 0.875em var(--mono); }
+blockquote { margin-inline: 0; border-left: 1px solid var(--accent); padding-left: 1.5rem; color: var(--muted); }

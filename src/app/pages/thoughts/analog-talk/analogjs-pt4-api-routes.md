@@ -194,6 +194,8 @@ export default class DashboardComponent {
 }
 ```
 
-[AnalogJS Pt3. Content Routes](./thoughts/analog-talk/pt3)
+[AnalogJS Pt3. Content Routes](/thoughts/analog-talk/analogjs-pt3-content-routes)
+
+[Back to contents](/thoughts/analog-talk)
 
 <!-- [[AnalogJS Pt5. SSR and SSG]] -->

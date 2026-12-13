@@ -1,13 +1,8 @@
 ---
-title: De tristesse 
-meta:
-  - name: de tristesse
-    content: De tristesse 
-  - property: og:title
-    content: De tristesse 
+title: De tristesse
 ---
 
-## de tristesse
+# de tristesse
 
 Tides wash us away like shore break on that sunny day
 
@@ -33,4 +28,4 @@ I no longer wish
 
 To be your first thought in the morning
 
-[back](./thoughts)
+[Back to thoughts](/thoughts)

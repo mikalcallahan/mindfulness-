@@ -1,13 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { injectContentFiles } from '@analogjs/content';
-
-export interface MessageAttributes {
-  title: string;
-  slug: string;
-  description: string;
-  date: string;
-}
+import { pages } from '../../../site';
 
 @Component({
   standalone: true,
@@ -19,17 +12,14 @@ export interface MessageAttributes {
         Given April 25, 2024 at
         <a
           href="https://www.meetup.com/typescript-montreal/events/299070954/"
-          alt="typescript montreal"
           target="_blank"
-          >Typescript Montreal</a
+          >TypeScript Montreal</a
         >
       </p>
       <ul>
-        @for (message of messages; track message.slug) {
+        @for (chapter of chapters; track chapter.path) {
           <li>
-            <a [routerLink]="['/thoughts/analog-talk', message.slug]">{{
-              message.attributes.title
-            }}</a>
+            <a [routerLink]="chapter.path">{{ chapter.title }}</a>
           </li>
         }
       </ul>
@@ -37,7 +27,7 @@ export interface MessageAttributes {
   `,
 })
 export default class AnalogTalkContentsPage {
-  readonly messages = injectContentFiles<MessageAttributes>((contentFile) =>
-    contentFile.filename.includes('/src/content/thoughts/analog-talk/'),
-  );
+  readonly chapters = Object.entries(pages)
+    .filter(([path]) => path.startsWith('/thoughts/analog-talk/'))
+    .map(([path, page]) => ({ path, title: page.title }));
 }

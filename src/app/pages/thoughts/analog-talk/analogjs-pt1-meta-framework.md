@@ -5,7 +5,7 @@ description: What is a meta-framework??
 date: 2024-10-10
 ---
 
-# AnalogJS Pt1. What is a meta-framework??
+# AnalogJS Pt1. What is a meta-framework?
 
 2024-10-10
 
@@ -48,6 +48,6 @@ Honestly tho
 
 ### Disclaimer: this website is using analog.js
 
-[AnalogJS Pt2. File Based Routing](./thoughts/analog-talk/pt2)
+[AnalogJS Pt2. File Based Routing](/thoughts/analog-talk/analogjs-pt2-file-based-routing)
 
-[back](./thoughts/analog-talk)
+[Back to contents](/thoughts/analog-talk)

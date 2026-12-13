@@ -1,7 +1,35 @@
-.about {
-  padding: 5% 0;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  margin-bottom: clamp(2rem, 6vw, 5rem);
 }
-
-.sub-header {
-  padding-top: 0.25rem;
+.hero h1 { margin-bottom: 0.65rem; letter-spacing: -0.045em; }
+.role {
+  font-size: clamp(1.45rem, 3vw, 2.3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  font-weight: 450;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+.bio {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.bio a { color: var(--text); text-decoration-color: var(--line); }
+.bio a:hover { text-decoration-color: currentColor; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1.75rem; }
+.hero-art { width: 100%; }
+.more-work { display: inline-block; margin-top: 0.75rem; }
+.index-row:first-child { padding-top: 0; }
+.social-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; padding: 0; margin: 0; }
+@media (max-width: 740px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { width: min(100%, 20rem); justify-self: center; }
 }

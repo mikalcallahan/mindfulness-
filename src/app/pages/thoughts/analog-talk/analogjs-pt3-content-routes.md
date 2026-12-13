@@ -105,8 +105,6 @@ export default class HelpMessagesPage {
 }
 ```
 
-![content-file-screen-1.png](content-file-screen-1.png)
-
 We can then render the markdown file with frontmatter using the `injectContent()` function. By default `injectContent` uses the slug route parameter to get the content file or you can specify the content subdirectory.
 
 ```ts
@@ -135,12 +133,10 @@ export default class MessagePage {
 }
 ```
 
-![content-file-screen-2.png](content-file-screen-2.png)
-
 ## Other features
 
 Other features such as syntax highlighting with [PrismJS](https://analogjs.org/docs/features/routing/content#prismjs-syntax-highlighting) or [Shiki](https://analogjs.org/docs/features/routing/content#shiki-syntax-highlighting) are available.
 
-[AnalogJS Pt2. File Based Routes](./thoughts/analog-talk/pt2)
+[AnalogJS Pt2. File Based Routes](/thoughts/analog-talk/analogjs-pt2-file-based-routing)
 
-[AnalogJS Pt4. API Routes](./thoughts/analog-talk/pt4)
+[AnalogJS Pt4. API Routes](/thoughts/analog-talk/analogjs-pt4-api-routes)

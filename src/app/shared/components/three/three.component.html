@@ -1,1 +1,19 @@
-<div #threeContainer id="three-container"></div>
+<div #threeContainer class="three-container">
+  <canvas #threeCanvas hidden [attr.tabindex]="paused() ? -1 : 0" role="button" [attr.aria-disabled]="paused()"
+    aria-label="Send a ripple across the landscape"
+    title="Click to send a ripple"></canvas>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/tide-dark.webp" />
+    <img src="/tide-light.webp" alt="" width="540" height="450" />
+  </picture>
+  @if (available()) {
+    <div class="playback">
+      @if (!paused()) { <span aria-hidden="true">Tap to ripple</span> }
+      <button type="button" (click)="togglePlayback()" [attr.aria-label]="paused() ? 'Play landscape animation' : 'Pause landscape animation'">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+          <path [attr.d]="paused() ? 'M3 1 12 7 3 13Z' : 'M3 2h3v10H3zM8 2h3v10H8z'" />
+        </svg>
+      </button>
+    </div>
+  }
+</div>

@@ -5,4 +5,4 @@ slug: moment/contact
 
 # Moment - Contact
 
-For any inquiries or issues, contact Mikal at [mikal.callahan@icloud.com](mikal.callahan@icloud.com)
+For questions or support, email Mikal at [mikal.callahan@icloud.com](mailto:mikal.callahan@icloud.com).

@@ -1,33 +1,32 @@
-#list-container {
-  .link.logo {
-    cursor: initial;
-  }
-
-  #nav-list {
-    display: flex;
-    justify-content: center;
-    list-style-type: none;
-    padding: 0 2rem;
-
-    @media (max-width: 430px) {
-      display: block;
-    }
-
-    #links {
-      li {
-        padding-left: 0;
-      }
-    }
-
-    > li {
-      > ul {
-        display: flex;
-        list-style-type: none;
-
-        > li {
-          padding: 0 0.5rem;
-        }
-      }
-    }
-  }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-block: clamp(0.85rem, 2vw, 1.5rem);
 }
+a { text-decoration: none; padding-block: 0.55rem; }
+.monogram {
+  display: inline-grid;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+.monogram span {
+  width: 32px;
+  height: 32px;
+  background: currentColor;
+  mask: var(--monogram) center / contain no-repeat;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+nav a { padding: 0.5rem clamp(0.65rem, 1.5vw, 1rem); border-radius: 2rem; }
+nav a:hover, nav a.active { background: var(--surface); color: var(--text); text-decoration: none; }

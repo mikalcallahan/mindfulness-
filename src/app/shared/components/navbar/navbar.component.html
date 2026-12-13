@@ -1,26 +1,10 @@
-<div id="list-container">
-  <ul id="nav-list">
-    <li class="link">
-      <h5 [routerLink]="['/']"><a>Mikal Callahan </a></h5>
-    </li>
-    <li id="links">
-      <ul>
-        <li class="link">
-          <h5 [routerLink]="['/about']" routerLinkActive="active">
-            <a>about</a>
-          </h5>
-        </li>
-        <li class="link">
-          <h5 [routerLink]="['/projects']" routerLinkActive="active">
-            <a>projects</a>
-          </h5>
-        </li>
-        <li class="link">
-          <h5 [routerLink]="['/thoughts']" routerLinkActive="active">
-            <a>thoughts</a>
-          </h5>
-        </li>
-      </ul>
-    </li>
-  </ul>
-</div>
+<header class="site-container">
+  <a class="monogram" routerLink="/" aria-label="Mikal Callahan — home">
+    <span aria-hidden="true"></span>
+  </a>
+  <nav aria-label="Main navigation">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">About</a>
+    <a routerLink="/projects" routerLinkActive="active" ariaCurrentWhenActive="page">Work</a>
+    <a routerLink="/thoughts" routerLinkActive="active" ariaCurrentWhenActive="page">Thoughts</a>
+  </nav>
+</header>

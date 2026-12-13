@@ -241,6 +241,6 @@ src/
 
 Route metadata can be defined. See [Route Metadata](https://analogjs.org/docs/features/routing/metadata#defining-route-metadata)
 
-[back to pt1.](./thoughts/analog-talk/pt1)
+[Back to part 1](/thoughts/analog-talk/analogjs-pt1-meta-framework)
 
-[AnalogJS Pt3. Content Routes](./thoughts/analog-talk/pt3)
+[AnalogJS Pt3. Content Routes](/thoughts/analog-talk/analogjs-pt3-content-routes)

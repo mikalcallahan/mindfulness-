@@ -1,21 +1,20 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './shared/components/navbar/navbar.component';
-import { ThreeComponent } from './shared/components/three/three.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterOutlet, NavbarComponent, ThreeComponent],
+  imports: [RouterOutlet, NavbarComponent],
   template: `
-    @defer (on immediate) {
-      <navbar />
-      <div class="content">
-        <router-outlet></router-outlet>
-      </div>
-      <app-three />
-    } @placeholder {
-      <div></div>
-    }
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <navbar />
+    <main id="main-content" class="content site-container" tabindex="-1">
+      <router-outlet />
+    </main>
+    <footer class="site-footer site-container">
+      <a href="mailto:mikal.callahan@icloud.com">mikal.callahan&#64;icloud.com</a>
+      <a href="/mikal-callahan-resume.pdf" download>Download résumé (PDF)</a>
+    </footer>
   `,
 
 })

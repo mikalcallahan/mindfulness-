@@ -2,6 +2,7 @@
 
 import { defineConfig } from 'vite';
 import analog from '@analogjs/platform';
+import { pages, siteOrigin } from './src/app/site';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -20,7 +21,15 @@ export default defineConfig(({ mode }) => ({
         }
       },
       prerender: {
-        routes: ['/blog', '/projects', '/thoughts', '/blog/2022-12-27-my-first-post'],
+        routes: Object.keys(pages),
+        sitemap: { host: siteOrigin },
+      },
+      nitro: {
+        routeRules: {
+          '/about': { redirect: { to: '/', statusCode: 301 } },
+          '/assets/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+        },
+        compressPublicAssets: true,
       },
     }),
   ],

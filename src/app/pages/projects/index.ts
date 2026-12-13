@@ -1,66 +1,45 @@
-export interface Project {
-  name: string;
-  link: string;
-  description?: string;
-  roles?: string;
+export interface Experience {
+  company: string;
+  role: string;
+  dates: string;
+  current: boolean;
+  summary?: string;
 }
 
-export const projectsList: Project[] = [
+export const experienceList: Experience[] = [
   {
-    name: 'Wonderlabs',
-    link: 'https://wonderlabs.ca',
-    description: 'redefining fintech',
+    company: 'National Debt Relief',
+    role: 'Lead Software Engineer',
+    dates: '2025–Present',
+    current: true,
+    summary: 'My focus is the architecture and performance of multi-tenant systems.',
   },
   {
-    name: 'Moment',
-    link: 'https://apps.apple.com/ca/app/moment-meditation/id6590602340',
-    description: 'take a moment to reconnect with yourself with Moment',
+    company: 'Resource Innovations',
+    role: 'Lead Software Engineer',
+    dates: '2024–2025',
+    current: false,
+    summary: 'Rewrote the algorithm that evaluates display conditions to run 7x faster, managed a team of four engineers across frontend and backend projects, and set technical standards for three multi-tenant Angular applications.',
   },
   {
-    name: 'Vish',
-    link: 'https://getvish.com',
-    description: 'Empower Your Salon With Precise Color Management',
+    company: 'Wonderlabs',
+    role: 'Senior Frontend Engineer',
+    dates: '2021–2024',
+    current: false,
+    summary: 'I built tooling that let my team maintain 15+ fintech apps from one codebase. I also mentored five developers and cut bundle size by 60% by tuning the build configuration.',
   },
   {
-    name: 'Mindfulstreaming',
-    link: 'http://mindfulstreaming.now.sh',
+    company: 'Vish',
+    role: 'Software Engineer',
+    dates: '2019–2021',
+    current: false,
+    summary: 'I led development of the web and desktop apps and built a service that connected Vish to four other software providers.',
   },
   {
-    name: 'QuoteScript',
-    link: 'https://github.com/mikalcallahan/quotescript',
-    description:
-      'swift script to grab a list of quotes from a json and randomly display one',
-  },
-  {
-    name: 'EffectQuote',
-    link: 'https://github.com/mikalcallahan/effectquote',
-    description:
-      'swift script to grab a list of quotes from a json and randomly display one',
-  },
-  {
-    name: 'scalaquote',
-    link: 'https://github.com/mikalcallahan/scalaquote',
-    description:
-      'scala-cli script to grab a list of quotes from a json and randomly display one',
-  },
-  {
-    name: 'Cosé',
-    link: 'https://www.figma.com/file/LSCWlA3XrTkpU8RUPlYV5grz/conceptions?node-id=177%3A38',
-  },
-  {
-    name: 'VueBoilerplate',
-    link: 'https://github.com/mikalcallahan/vuejs-boilerplate',
-  },
-  {
-    name: 'Sinnoise',
-    link: 'https://github.com/mikalcallahan/sinnoise',
-  },
-  {
-    name: 'Metamorphosis',
-    link: 'https://github.com/mikalcallahan/metamorphosis',
-  },
-  {
-    name: 'Conscient',
-    link: 'https://github.com/mikalcallahan/conscient',
+    company: 'Freelance',
+    role: 'Independent development',
+    dates: '2017–2019',
+    current: false,
+    summary: 'I built websites for artists and software integrations for startups. At Tiled, I led the Canvas integration that increased webinar registrations by 73%.',
   },
 ];

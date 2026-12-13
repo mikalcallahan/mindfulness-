@@ -1,38 +1,50 @@
-<div class="about page-container">
-  <div>
-    <app-layout
-      header="Software engineer creating experiences at the intersection of design and function"
-    >
-      <div class="sub-header">
-        <p>
-          Currently working at National Debt Relief, and on my offtime:
-          projects like
-          <span class="link">
-            <a
-              href="https://apps.apple.com/ca/app/moment-meditation/id6590602340"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Moment</a
-            ></span
-          >, a meditation app for iOS/watchOS and PriceProphet (tba)
-        </p>
-        <p>
-          Fond of functional programming, mathematics, technology's role in
-          improving our life and connection with others, fitness, photography,
-          and the future.
-        </p>
-      </div>
-      <div>
-        <ul>
-          <li *ngFor="let link of links" class="link">
-            <h5>
-              <a [href]="link.link" target="_blank" rel="noopener noreferrer"
-                >{{ link.title }}</a
-              >
-            </h5>
-          </li>
-        </ul>
-      </div></app-layout
-    >
+<section class="hero" aria-labelledby="intro-title">
+  <div class="hero-copy">
+    <h1 id="intro-title">Mikal Callahan</h1>
+    <p class="role">Lead software engineer</p>
+    <p class="bio">Currently at <a href="https://www.nationaldebtrelief.com/" target="_blank" rel="noopener noreferrer">National Debt Relief</a>. I focus on the architecture and performance of multi‑tenant systems.</p>
+    <div class="actions">
+      <a class="button" routerLink="/projects">View work <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="https://www.linkedin.com/in/mikalcallahan/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
-</div>
+  <app-three class="hero-art" />
+</section>
+
+<section class="folio-section" aria-labelledby="experience-title">
+  <h2 id="experience-title">Experience</h2>
+  <div>
+    <ul class="index-list">
+      @for (job of experience; track job.company) {
+        <li class="index-row">
+          <div>
+            <h3>{{ job.company }}</h3>
+            <p class="index-description">{{ job.role }}</p>
+          </div>
+          <span class="index-meta" [class.current]="job.current">{{ job.dates }}</span>
+        </li>
+      }
+    </ul>
+    <a class="text-link more-work" routerLink="/projects">Full work history <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="folio-section" aria-labelledby="work-title">
+  <h2 id="work-title">Projects</h2>
+  <div>
+    <p class="intro">I built <a href="https://apps.apple.com/ca/app/moment-meditation/id6590602340">Moment</a>, a meditation timer for iPhone and Apple Watch that collects no personal data.</p>
+    <a class="text-link" routerLink="/projects" fragment="experiments">View experiments <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="folio-section" aria-labelledby="personal-title">
+  <h2 id="personal-title">Elsewhere</h2>
+  <div>
+    <ul class="social-links" aria-label="Find me elsewhere">
+      <li><a class="text-link" routerLink="/thoughts">Writing</a></li>
+      @for (link of links; track link.link) {
+        <li><a class="text-link" [href]="link.link" target="_blank" rel="noopener noreferrer">{{ link.title }} <span aria-hidden="true">↗</span></a></li>
+      }
+    </ul>
+  </div>
+</section>
