@@ -28,5 +28,5 @@ nav {
   font-weight: 500;
   color: var(--muted);
 }
-nav a { padding: 0.5rem clamp(0.65rem, 1.5vw, 1rem); border-radius: 2rem; }
+nav a { padding: 0.5rem clamp(0.65rem, 1.5vw, 1rem); border-radius: var(--button-radius); }
 nav a:hover, nav a.active { background: var(--surface); color: var(--text); text-decoration: none; }

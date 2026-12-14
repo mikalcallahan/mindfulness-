@@ -12,7 +12,7 @@ export const experienceList: Experience[] = [
     role: 'Lead Software Engineer',
     dates: '2025–Present',
     current: true,
-    summary: 'My focus is the architecture and performance of multi-tenant systems.',
+    summary: '',
   },
   {
     company: 'Resource Innovations',
